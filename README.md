@@ -33,7 +33,7 @@ finally, pull back the top 10 documents satify the shrehold with highest relevan
 This is defintely an emgerging technology, therefore codes are using preview features for SQL Server and nuget packages from MS.
 </p>
 <p>
-Vector search is NOR a replacement for full text search, NOR will it always give better results than full text search.
+Vector search is NOT a replacement for full text search, NOR will it always give better results than full text search.
 In the past year, especially recent six months, "grep" plus search agent has taken a very large market share from vector search and RAG is a clear proof for that.
 Therefore, it needs business justifications whether a system is better off with keyword search or text match (can be both exact and fuzzy),
 or with more sementic oriented vector search or RAG.
