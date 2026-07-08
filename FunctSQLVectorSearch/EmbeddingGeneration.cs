@@ -56,41 +56,46 @@ public class EmbeddingGeneration
             {
                 var queuedDoc = change.Item;
 
-                if (queuedDoc.Status == "Queued")
+                // Not queued for processing just exit
+                if (queuedDoc.Status != "Queued")
                 {
-                    try
-                    {
-                        _logger.LogInformation("Processing Document ID: {DocId} on Thread Task: {TaskId}",
-                            queuedDoc.DocumentID, Task.CurrentId);
-
-                        _ = Database.SetQueuedDocumentStatus(queuedDoc, "Processing");
-                        string? longText = await Database.ReadLongText(queuedDoc.DocumentID);
-                        if (longText == null)
-                        {
-                            _logger.LogWarning($"Processing Document ID: {queuedDoc.DocumentID} has not text input");
-                            return;
-                        }
-                        List<string> chunks = await _nomicEmbeddingService.ChunkText(longText);
-                        if (chunks == null || chunks.Count <= 0)
-                        {
-                            _logger.LogWarning($"Processing Document ID: {queuedDoc.DocumentID} has not chunks generated");
-                            return;
-                        }
-
-                        foreach (string chunk in chunks) 
-                        {
-                            SqlVector<float> sqlVector = await _nomicEmbeddingService.GenerateSqlVector(chunk);
-                            await Database.GenerateTextVector(queuedDoc.DocumentID, sqlVector, chunk);
-                        }
-
-                        _ = Database.SetQueuedDocumentStatus(queuedDoc, "Processed");
-                        await Task.Delay(100, cancellationToken); // Simulating network/inference I/O load
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.LogError(ex, "Failed to process vector mapping for Document ID: {DocId}", queuedDoc.DocumentID);
-                    }
+                    return;
                 }
+
+                try
+                {
+                    _logger.LogInformation("Processing Document ID: {DocId} on Thread Task: {TaskId}",
+                        queuedDoc.DocumentID, Task.CurrentId);
+
+                    // 1. set to processing
+                    _ = Database.SetQueuedDocumentStatus(queuedDoc, "Processing");
+                    // 2. read longtext and clean any existing text chunks
+                    string? longText = await Database.ReadLongText(queuedDoc.DocumentID);
+                    if (longText == null)
+                    {
+                        _logger.LogWarning($"Processing Document ID: {queuedDoc.DocumentID} has not text input");
+                        return;
+                    }
+                    // 3. local model generate chunks -- ~1500 words each with ~500 overlapping
+                    List<string> chunks = await _nomicEmbeddingService.ChunkText(longText);
+                    if (chunks == null || chunks.Count <= 0)
+                    {
+                        _logger.LogWarning($"Processing Document ID: {queuedDoc.DocumentID} has not chunks generated");
+                        return;
+                    }
+                    // 4. calc vector / text embedding and save to text chunk table
+                    foreach (string chunk in chunks) 
+                    {
+                        SqlVector<float> sqlVector = await _nomicEmbeddingService.GenerateSqlVector(chunk);
+                        await Database.GenerateTextVector(queuedDoc.DocumentID, sqlVector, chunk);
+                    }
+                    // 5. set to processed
+                    _ = Database.SetQueuedDocumentStatus(queuedDoc, "Processed");
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Failed to process vector mapping for Document ID: {DocId}", queuedDoc.DocumentID);
+                }    
             }
         });
     }

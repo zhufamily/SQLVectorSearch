@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 namespace FunctSQLVectorSearch;
 
 /// <summary>
-/// 
+/// Azure function event handler
 /// </summary>
 public class HostStartupHandler : IHostedService
 {
@@ -15,7 +15,7 @@ public class HostStartupHandler : IHostedService
     #endregion
 
     /// <summary>
-    /// 
+    /// Public constructor
     /// </summary>
     /// <param name="embeddingService"></param>
     /// <param name="loggerFactory"></param>
@@ -26,7 +26,7 @@ public class HostStartupHandler : IHostedService
     }
 
     /// <summary>
-    /// 
+    /// Azure function init handler
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
@@ -43,12 +43,13 @@ public class HostStartupHandler : IHostedService
     }
 
     /// <summary>
-    /// 
+    /// Azure function clean handler
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     public Task StopAsync(CancellationToken cancellationToken)
     {
+        _embeddingService.Dispose();
         return Task.CompletedTask;
     }
 }

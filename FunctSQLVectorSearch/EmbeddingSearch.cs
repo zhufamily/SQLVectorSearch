@@ -11,7 +11,7 @@ using System.Data;
 namespace FunctSQLVectorSearch;
 
 /// <summary>
-/// Azure function search against Vector
+/// Azure function search against existing Vector
 /// </summary>
 public class EmbeddingSearch
 {
@@ -33,6 +33,8 @@ public class EmbeddingSearch
 
     /// <summary>
     /// Get top 10 documents (not chunks) for the search words -- max 255 characters
+    /// TODO: allow switch between pull back documents vs chunks, 
+    /// also configurable for top n result with lowest cosine threshold 
     /// </summary>
     /// <param name="req"></param>
     /// <returns></returns>
@@ -43,15 +45,7 @@ public class EmbeddingSearch
 
         string? query = req.Query["queryText"];
 
-        if (string.IsNullOrEmpty(query))
-        {
-            return new BadRequestObjectResult(new
-            {
-                error = "QueryText length must between 1 to 255 characters"
-            });
-        }
-
-        if (query.Length > 255)
+        if (string.IsNullOrEmpty(query) || query.Length > 255)
         {
             return new BadRequestObjectResult(new
             {
@@ -61,8 +55,14 @@ public class EmbeddingSearch
 
         SqlVector<float> vector = await _nomicEmbeddingService.GenerateSqlVector(query);
         DataTable dt = await Database.GetTop10Documents(vector);
+        // cannot retun dt even though it is serializble, must conduct a manual conversion here
         string jsonResult = JsonConvert.SerializeObject(dt);
-        return new OkObjectResult(jsonResult);
+        return new ContentResult
+        {
+            Content = jsonResult,
+            ContentType = "application/json",
+            StatusCode = 200 // OK
+        };
     }
 
     /// <summary>
@@ -77,15 +77,7 @@ public class EmbeddingSearch
 
         string? query = req.Query["queryText"];
 
-        if(string.IsNullOrEmpty(query)) 
-        {
-            return new BadRequestObjectResult(new
-            {
-                error = "QueryText length must between 1 to 255 characters"
-            });
-        }
-
-        if (query.Length > 255)
+        if(string.IsNullOrEmpty(query) || query.Length > 255) 
         {
             return new BadRequestObjectResult(new
             {

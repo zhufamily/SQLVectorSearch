@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.SqlTypes; // Required for high-performance native SqlVector<T>
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.SemanticKernel.Text;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -18,8 +19,9 @@ public sealed class NomicEmbeddingService : IDisposable
     private Dictionary<string, int>? _vocabulary;
     private int _isInitialized = 0; // Thread-safe state flag
     private static readonly object _locker = new object();
-    
-    private static readonly string _wwwrootPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory);
+    private bool _isDisposed = false;
+
+    private static readonly string _wwwrootPath = Path.Combine(AppContext.BaseDirectory);
     private static readonly string _tokenizerJsonPath = Path.Combine(_wwwrootPath, "EmbeddingModel", "tokenizer.json");
     private static readonly string _modelOnnxPath = Path.Combine(_wwwrootPath, "EmbeddingModel", "model.onnx");
     private const string UnknownToken = "[UNK]";
@@ -297,10 +299,24 @@ public sealed class NomicEmbeddingService : IDisposable
 
     /// <summary>
     /// Dispose
-    /// TODO: as a sealed class this should be OK, we can adopt better pattern for dispose
     /// </summary>
     public void Dispose()
     {
-        _session?.Dispose();
+        Dispose(true);
+        GC.SuppressFinalize(this);        
+    }
+
+    private void Dispose(bool disposing)
+    {
+        // In case _isDisposed is 0, atomically set it to 1.
+        // Enter the branch only if the original value is 0.
+        if (_isDisposed)
+            return;
+
+        if (disposing)
+        {
+            _session?.Dispose();
+            _isDisposed = true; ;
+        }
     }
 }

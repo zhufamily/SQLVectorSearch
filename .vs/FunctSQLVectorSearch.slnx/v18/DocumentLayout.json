@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\Ning Zhu\\Documents\\GitHub\\SQLVectorSearch\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{089100B1-113F-4E66-888A-E83F3999EAFD}|Solution Items{089100B1-113F-4E66-888A-E83F3999EAFD}|C:\\Users\\Ning Zhu\\Documents\\GitHub\\SQLVectorSearch\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
-      "RelativeMoniker": "D:0:0:{089100B1-113F-4E66-888A-E83F3999EAFD}|Solution Items{089100B1-113F-4E66-888A-E83F3999EAFD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+      "AbsoluteMoniker": "D:0:0:{775EEEBF-9B35-B66A-4BA8-D46FE4A4CD9B}|FunctSQLVectorSearch\\FunctSQLVectorSearch.csproj|c:\\users\\ning zhu\\documents\\github\\sqlvectorsearch\\functsqlvectorsearch\\local.settings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{775EEEBF-9B35-B66A-4BA8-D46FE4A4CD9B}|FunctSQLVectorSearch\\FunctSQLVectorSearch.csproj|solutionrelative:functsqlvectorsearch\\local.settings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Ning Zhu\\Documents\\GitHub\\SQLVectorSearch\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     }
   ],
   "DocumentGroupContainers": [
@@ -47,6 +51,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "local.settings.json",
+              "DocumentMoniker": "C:\\Users\\Ning Zhu\\Documents\\GitHub\\SQLVectorSearch\\FunctSQLVectorSearch\\local.settings.json",
+              "RelativeDocumentMoniker": "FunctSQLVectorSearch\\local.settings.json",
+              "ToolTip": "C:\\Users\\Ning Zhu\\Documents\\GitHub\\SQLVectorSearch\\FunctSQLVectorSearch\\local.settings.json",
+              "RelativeToolTip": "FunctSQLVectorSearch\\local.settings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-07-08T13:47:24.425Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "README.md",
               "DocumentMoniker": "C:\\Users\\Ning Zhu\\Documents\\GitHub\\SQLVectorSearch\\README.md",
               "RelativeDocumentMoniker": "README.md",

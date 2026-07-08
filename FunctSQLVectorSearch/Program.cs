@@ -8,12 +8,12 @@ using Microsoft.Extensions.Hosting;
 namespace FunctSQLVectorSearch;
 
 /// <summary>
-/// 
+/// Azure function entry class
 /// </summary>
 public class Program
 {
     /// <summary>
-    /// 
+    /// Main entry point
     /// </summary>
     /// <param name="args"></param>
     public static void Main(string[] args)

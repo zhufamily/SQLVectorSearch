@@ -16,16 +16,17 @@ public static class Database
     #endregion
 
     /// <summary>
-    /// Get Top 10 Documents
-    /// TODO: At the moment, the threshold is set to 0.5 should be more configurable 
+    /// Get top N documents
     /// </summary>
     /// <param name="vector"></param>
+    /// <param name="nTop"></param>
+    /// <param name="lowestCosine"></param>
     /// <returns></returns>
-    public static async Task<DataTable> GetTop10Documents(SqlVector<float> vector)
+    public static async Task<DataTable> GetTop10Documents(SqlVector<float> vector, int nTop = 10, float lowestCosine = 0.5f)
     {
         try
         {
-            string query = @"WITH RankedChunks AS (
+            string query = @$"WITH RankedChunks AS (
                     SELECT 
                         a.DocumentId,
                         a.Title,
@@ -40,9 +41,9 @@ public static class Database
                             ORDER BY VECTOR_DISTANCE('cosine', @QueryVector, b.TextVector) ASC
                         ) as ChunkRank
                     FROM dbo.Documents a inner join dbo.DocumentSegments b on a.DocumentId = b.DocumentId
-                    WHERE (1 - VECTOR_DISTANCE('cosine', @QueryVector, b.TextVector)) >= 0.50
+                    WHERE (1 - VECTOR_DISTANCE('cosine', @QueryVector, b.TextVector)) >= {lowestCosine}
                 )
-                SELECT TOP (10)
+                SELECT TOP ({nTop})
                     rc.DocumentId,
                     rc.Title,
                     rc.Snippet,
